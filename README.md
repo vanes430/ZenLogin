@@ -21,6 +21,8 @@ Custom Velocity login & authentication plugin for **NervasMP** (Java 25, Velocit
 ```text
 Player connects (PreLoginEvent)
 ├── IP banned (Lv2/Lv3)? ──► DENY connection with remaining ban time
+├── Active accounts from same IP >= max-accounts-per-ip (default 2)?
+│   └── YES ──► DENY connection (kick-max-ip)
 ├── Floodgate / Bedrock (Netty attr: floodgate-player)?
 │   └── YES ──► Skip login & online-mode check
 │               └─► Queue title "ʙᴇᴅʀᴏᴄᴋ"
