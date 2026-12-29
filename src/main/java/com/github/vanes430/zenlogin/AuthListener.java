@@ -7,6 +7,7 @@ import com.velocitypowered.api.event.connection.PostLoginEvent;
 import com.velocitypowered.api.event.connection.PreLoginEvent;
 import com.velocitypowered.api.event.player.GameProfileRequestEvent;
 import com.velocitypowered.api.event.player.PlayerChatEvent;
+import com.velocitypowered.api.event.player.ServerPostConnectEvent;
 import com.velocitypowered.api.event.player.ServerPreConnectEvent;
 import com.velocitypowered.api.proxy.InboundConnection;
 import com.velocitypowered.api.proxy.Player;
@@ -93,6 +94,7 @@ public final class AuthListener {
     private final ZenConfig config;
     private final Set<UUID> authenticated = ConcurrentHashMap.newKeySet();
     private final Set<UUID> floodgatePlayers = ConcurrentHashMap.newKeySet();
+    private final ConcurrentHashMap<UUID, String[]> pendingTitles = new ConcurrentHashMap<>();
     private final ConcurrentHashMap<UUID, IpSession> ipSessions = new ConcurrentHashMap<>();
     private final ConcurrentHashMap<String, Integer> failedAttempts = new ConcurrentHashMap<>();
     private final ConcurrentHashMap<String, BanState> ipBans = new ConcurrentHashMap<>();
@@ -135,7 +137,7 @@ public final class AuthListener {
             onAuthenticated.accept(uuid);
         }
         server.getPlayer(uuid).ifPresent(player -> {
-            showStatusTitle(player, "<green><bold>ᴄʀᴀᴄᴋᴇᴅ sᴇssɪᴏɴ</bold></green>", "<gray>Login berhasil! Selamat bermain</gray>");
+            queueStatusTitle(uuid, "<green>ᴄʀᴀᴄᴋᴇᴅ sᴇssɪᴏɴ</green>", "<gray>Login berhasil! Selamat bermain</gray>");
             player.getCurrentServer().ifPresent(cur -> {
                 if (cur.getServerInfo().getName().equalsIgnoreCase(config.authServer)) {
                     server.getServer("survival").ifPresent(target ->
@@ -302,7 +304,29 @@ public final class AuthListener {
         event.setGameProfile(profile.withId(forcedUuid));
     }
 
+    private void queueStatusTitle(UUID uuid, String title, String subtitle) {
+        pendingTitles.put(uuid, new String[]{title, subtitle});
+    }
+
+    public void flushPendingTitle(UUID uuid, com.github.retrooper.packetevents.protocol.player.User user) {
+        String[] pending = pendingTitles.remove(uuid);
+        if (pending != null && user != null) {
+            server.getScheduler().buildTask(plugin, () -> {
+                user.sendPacket(new com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerSetTitleTimes(4, 50, 10));
+                user.sendPacket(new com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerSetTitleSubtitle(mm.deserialize(pending[1])));
+                user.sendPacket(new com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerSetTitleText(mm.deserialize(pending[0])));
+            }).delay(Duration.ofMillis(500)).schedule();
+        }
+    }
+
     private void showStatusTitle(Player player, String title, String subtitle) {
+        var user = com.github.retrooper.packetevents.PacketEvents.getAPI().getPlayerManager().getUser(player);
+        if (user != null) {
+            user.sendPacket(new com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerSetTitleTimes(4, 50, 10));
+            user.sendPacket(new com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerSetTitleSubtitle(mm.deserialize(subtitle)));
+            user.sendPacket(new com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerSetTitleText(mm.deserialize(title)));
+            return;
+        }
         player.showTitle(Title.title(
             mm.deserialize(title),
             mm.deserialize(subtitle),
@@ -320,7 +344,7 @@ public final class AuthListener {
         if (floodgatePlayers.contains(uuid)) {
             authenticated.add(uuid);
             database.updateLastLogin(uuid, ip);
-            showStatusTitle(player, "<aqua><bold>ʙᴇᴅʀᴏᴄᴋ</bold></aqua>", "<gray>Sesi Bedrock terverifikasi</gray>");
+            queueStatusTitle(uuid, "<aqua>ʙᴇᴅʀᴏᴄᴋ</aqua>", "<gray>Sesi Bedrock terverifikasi</gray>");
             return;
         }
 
@@ -329,7 +353,7 @@ public final class AuthListener {
             authenticated.add(uuid);
             database.updateLastLogin(uuid, ip);
             player.sendMessage(mm.deserialize(config.prefix + config.autoLoginPremium));
-            showStatusTitle(player, "<gold><bold>ᴘʀᴇᴍɪᴜᴍ</bold></gold>", "<gray>Sesi Mojang terverifikasi</gray>");
+            queueStatusTitle(uuid, "<gold>ᴘʀᴇᴍɪᴜᴍ</gold>", "<gray>Sesi Mojang terverifikasi</gray>");
             return;
         }
 
@@ -341,7 +365,7 @@ public final class AuthListener {
                 authenticated.add(uuid);
                 database.updateLastLogin(uuid, ip);
                 player.sendMessage(mm.deserialize(config.prefix + config.autoLoginSession));
-                showStatusTitle(player, "<green><bold>ʀᴇsᴛᴏʀᴇᴅ sᴇssɪᴏɴ</bold></green>", "<gray>Sesi IP dipulihkan otomatis</gray>");
+                queueStatusTitle(uuid, "<green>ʀᴇsᴛᴏʀᴇᴅ sᴇssɪᴏɴ</green>", "<gray>Sesi IP dipulihkan otomatis</gray>");
                 return;
             }
         }

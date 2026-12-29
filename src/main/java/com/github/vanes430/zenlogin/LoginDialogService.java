@@ -123,6 +123,13 @@ public final class LoginDialogService extends PacketListenerAbstract {
 
     @Override
     public void onPacketReceive(PacketReceiveEvent event) {
+        if (event.getPacketType() == PacketType.Play.Client.KEEP_ALIVE) {
+            String name = event.getUser().getName();
+            if (name != null && !name.isBlank()) {
+                listener.flushPendingTitle(AuthListener.offlineUuid(name), event.getUser());
+            }
+            return;
+        }
         if (event.getPacketType() != PacketType.Configuration.Client.CUSTOM_CLICK_ACTION) {
             return;
         }
