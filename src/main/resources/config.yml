@@ -2,7 +2,7 @@
 #                 ZenLogin — Configuration
 # ==========================================================
 # Jangan ubah nilai config-version secara manual.
-config-version: 1
+config-version: 2
 
 # Nama server limbo/auth di velocity.toml (untuk client < 1.21.6).
 auth-server: "auth"

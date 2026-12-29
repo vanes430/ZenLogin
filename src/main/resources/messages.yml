@@ -3,7 +3,7 @@
 # ==========================================================
 # Semua pesan mendukung format MiniMessage.
 # Jangan ubah nilai config-version secara manual.
-config-version: 1
+config-version: 2
 
 # Prefix pesan chat ZenLogin.
 prefix: "<aqua><bold>ᴢᴇɴʟᴏɢɪɴ</bold></aqua> <dark_gray>┃</dark_gray> <gold>ʟᴏɢɪɴ</gold> <dark_gray>»</dark_gray> "
