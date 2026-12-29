@@ -8,6 +8,7 @@ bouncycastle = "1.87"
 netty = "4.1.119.Final"
 packetevents = "2.15.1"
 shadow = "9.2.2"
+spotless = "8.12.0"
 
 [libraries]
 velocity-api = { module = "com.velocitypowered:velocity-api", version.ref = "velocity" }
@@ -21,3 +22,4 @@ packetevents-velocity = { module = "com.github.retrooper:packetevents-velocity",
 
 [plugins]
 shadow = { id = "com.gradleup.shadow", version.ref = "shadow" }
+spotless = { id = "com.diffplug.spotless", version.ref = "spotless" }

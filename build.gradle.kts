@@ -1,6 +1,7 @@
 plugins {
     java
     alias(libs.plugins.shadow)
+    alias(libs.plugins.spotless)
 }
 
 group = "com.github.vanes430"
@@ -50,5 +51,14 @@ tasks {
 
     build {
         dependsOn(shadowJar)
+    }
+}
+
+spotless {
+    java {
+        removeUnusedImports()
+        trimTrailingWhitespace()
+        endWithNewline()
+        leadingTabsToSpaces(4)
     }
 }
