@@ -33,14 +33,7 @@ public final class ZenConfig {
     public int banLevel3Seconds = 3600;
     public int ipSessionSeconds = 180;
     public int maxAccountsPerIp = 2;
-    public volatile Set<String> badPasswords = Set.of(
-        "123456", "1234567", "12345678", "123456789", "1234567890",
-        "654321", "111111", "000000", "222222", "123123", "112233",
-        "password", "password1", "password123", "pass123", "qwerty",
-        "qwerty123", "asdfgh", "zxcvbn", "abcdef", "letmein",
-        "welcome", "monkey", "dragon", "minecraft", "admin123",
-        "nervasmp", "indonesia", "rahasia"
-    );
+    public volatile Set<String> badPasswords = Set.of();
 
     public String prefix = "<aqua><bold>ɴᴇʀᴠᴀsᴍᴘ</bold></aqua> <dark_gray>┃</dark_gray> <gold>ʟᴏɢɪɴ</gold> <dark_gray>»</dark_gray> ";
     public String promptLogin = "<gray>Silahkan</gray> <green>/login <password></green> <gray>atau</gray> <yellow>/register <password> <ulangi></yellow>";

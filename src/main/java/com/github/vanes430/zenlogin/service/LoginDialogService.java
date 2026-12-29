@@ -37,7 +37,6 @@ import com.velocitypowered.api.event.player.configuration.PlayerConfigurationEve
 import java.util.List;
 import java.util.Locale;
 import java.util.Optional;
-import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
@@ -55,14 +54,6 @@ public final class LoginDialogService extends PacketListenerAbstract {
     private static final ResourceLocation ID_PREMIUM_CONFIRM = new ResourceLocation("zenlogin", "premium_confirm");
     private static final ResourceLocation ID_PREMIUM_BACK = new ResourceLocation("zenlogin", "premium_back");
     private static final ResourceLocation ID_DISCONNECT = new ResourceLocation("zenlogin", "disconnect");
-    private static final Set<String> BAD_PASSWORDS = Set.of(
-        "123456", "1234567", "12345678", "123456789", "1234567890",
-        "654321", "111111", "000000", "222222", "123123", "112233",
-        "password", "password1", "password123", "pass123", "qwerty",
-        "qwerty123", "asdfgh", "zxcvbn", "abcdef", "letmein",
-        "welcome", "monkey", "dragon", "minecraft", "admin123",
-        "nervasmp", "indonesia", "rahasia"
-    );
 
     private final AuthDatabase database;
     private final AuthListener listener;
@@ -235,8 +226,7 @@ public final class LoginDialogService extends PacketListenerAbstract {
                 return;
             }
             String lowerPass = password.toLowerCase(Locale.ROOT);
-            boolean isBad = BAD_PASSWORDS.contains(lowerPass)
-                || config.badPasswords.contains(lowerPass)
+            boolean isBad = config.badPasswords.contains(lowerPass)
                 || lowerPass.equals(username.toLowerCase(Locale.ROOT));
             if (isBad) {
                 sendDialog(user, buildRegisterDialog(config.errPasswordWeak));
