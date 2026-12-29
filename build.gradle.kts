@@ -28,7 +28,6 @@ dependencies {
     compileOnly(libs.boosted.yaml)
     compileOnly(libs.spring.security.crypto)
     compileOnly(libs.bouncycastle)
-    compileOnly(libs.netty.transport)
     compileOnly(libs.packetevents.velocity)
     implementation(libs.libby.velocity)
 }
