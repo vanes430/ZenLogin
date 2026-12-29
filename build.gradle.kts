@@ -45,10 +45,6 @@ tasks {
         options.encoding = "UTF-8"
     }
 
-    processResources {
-        exclude("bad-passwords.txt")
-    }
-
     shadowJar {
         archiveBaseName.set("ZenLogin")
         archiveVersion.set(project.version.toString())

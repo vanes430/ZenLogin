@@ -121,7 +121,7 @@ public final class ZenConfig {
     }
 
     private static final String BAD_PASSWORDS_URL =
-        "https://raw.githubusercontent.com/vanes430/ZenLogin/main/src/main/resources/bad-passwords.txt";
+        "https://raw.githubusercontent.com/vanes430/ZenLogin/main/bad-passwords.txt";
 
     private void loadBadPasswords() throws IOException {
         if (Files.notExists(badPasswordsPath)) {
