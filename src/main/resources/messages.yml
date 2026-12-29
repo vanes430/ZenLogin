@@ -1,0 +1,36 @@
+# ==========================================================
+#                   ZenLogin — Messages
+# ==========================================================
+# Semua pesan mendukung format MiniMessage.
+# Jangan ubah nilai config-version secara manual.
+config-version: 1
+
+# Prefix pesan chat ZenLogin.
+prefix: "<aqua><bold>ɴᴇʀᴠᴀsᴍᴘ</bold></aqua> <dark_gray>┃</dark_gray> <gold>ʟᴏɢɪɴ</gold> <dark_gray>»</dark_gray> "
+
+# Pesan pengingat login/register di chat (client < 1.21.6).
+prompt-login: "<gray>Silahkan</gray> <green>/login <password></green> <gray>atau</gray> <yellow>/register <password> <ulangi></yellow>"
+
+# Pesan auto-login.
+auto-login-premium: "<green>Auto-login premium berhasil! Selamat datang kembali.</green>"
+auto-login-session: "<green>Auto-login sesi IP berhasil! Selamat datang kembali.</green>"
+
+# Pesan kick / disconnect.
+kick-timeout: "<red>Waktu login habis! Silahkan masuk kembali.</red>"
+kick-wrong-password: "<red>Terlalu banyak percobaan password salah!</red>"
+# Placeholder: {time}
+kick-banned: "<red>IP kamu diblokir sementara selama <white>{time}</white> karena terlalu banyak salah password.</red>"
+kick-disconnect: "<aqua><bold>ɴᴇʀᴠᴀsᴍᴘ</bold></aqua>\n\n<gray>Kamu keluar dari layar autentikasi.</gray>"
+kick-premium-enabled: "<aqua><bold>ɴᴇʀᴠᴀsᴍᴘ</bold></aqua>\n\n<gold>Mode Premium berhasil diaktifkan!</gold>\n<gray>Silakan masuk ulang untuk verifikasi akun Mojang.</gray>"
+
+# Pesan validasi / error pada Dialog UI.
+errors:
+  password-empty: "<red>Password tidak boleh kosong!</red>"
+  confirm-empty: "<red>Konfirmasi password tidak boleh kosong!</red>"
+  # Placeholder: {min}
+  password-short: "<red>Password minimal {min} karakter!</red>"
+  password-mismatch: "<red>Konfirmasi password tidak sama!</red>"
+  password-weak: "<red>Password terlalu mudah ditebak! Gunakan kombinasi yang lebih kuat.</red>"
+  # Placeholder: {remaining}
+  password-wrong: "<red>Password salah! Sisa <white>{remaining}</white> percobaan.</red>"
+  premium-confirm: "<red>Centang konfirmasi terlebih dahulu jika ingin mengaktifkan mode premium.</red>"

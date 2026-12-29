@@ -1,0 +1,19 @@
+[versions]
+velocity = "4.4.1"
+libby = "2.1.0"
+sqlite = "3.49.1.0"
+boostedYaml = "1.3.8"
+netty = "4.1.119.Final"
+packetevents = "2.15.1"
+shadow = "9.2.2"
+
+[libraries]
+velocity-api = { module = "com.velocitypowered:velocity-api", version.ref = "velocity" }
+libby-velocity = { module = "com.rexcantor64:libby-velocity", version.ref = "libby" }
+sqlite-jdbc = { module = "org.xerial:sqlite-jdbc", version.ref = "sqlite" }
+boosted-yaml = { module = "dev.dejvokep:boosted-yaml", version.ref = "boostedYaml" }
+netty-transport = { module = "io.netty:netty-transport", version.ref = "netty" }
+packetevents-velocity = { module = "com.github.retrooper:packetevents-velocity", version.ref = "packetevents" }
+
+[plugins]
+shadow = { id = "com.gradleup.shadow", version.ref = "shadow" }
