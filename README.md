@@ -1,6 +1,6 @@
 # ZenLogin
 
-Custom Velocity login & authentication plugin for **NervasMP** (Java 25, Velocity API 4.4.1).
+Custom Velocity login & authentication plugin (Java 25, Velocity API 4.4.1).
 
 ## Features
 

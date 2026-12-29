@@ -6,7 +6,7 @@
 config-version: 1
 
 # Prefix pesan chat ZenLogin.
-prefix: "<aqua><bold>ɴᴇʀᴠᴀsᴍᴘ</bold></aqua> <dark_gray>┃</dark_gray> <gold>ʟᴏɢɪɴ</gold> <dark_gray>»</dark_gray> "
+prefix: "<aqua><bold>ᴢᴇɴʟᴏɢɪɴ</bold></aqua> <dark_gray>┃</dark_gray> <gold>ʟᴏɢɪɴ</gold> <dark_gray>»</dark_gray> "
 
 # Pesan pengingat login/register di chat (client < 1.21.6).
 prompt-login: "<gray>Silahkan</gray> <green>/login <password></green> <gray>atau</gray> <yellow>/register <password> <ulangi></yellow>"
@@ -22,8 +22,8 @@ kick-wrong-password: "<red>Terlalu banyak percobaan password salah!</red>"
 kick-banned: "<red>IP kamu diblokir sementara selama <white>{time}</white> karena terlalu banyak salah password.</red>"
 # Placeholder: {max}
 kick-max-ip: "<red>Batas maksimal <white>{max}</white> akun aktif per IP telah tercapai!</red>"
-kick-disconnect: "<aqua><bold>ɴᴇʀᴠᴀsᴍᴘ</bold></aqua>\n\n<gray>Kamu keluar dari layar autentikasi.</gray>"
-kick-premium-enabled: "<aqua><bold>ɴᴇʀᴠᴀsᴍᴘ</bold></aqua>\n\n<gold>Mode Premium berhasil diaktifkan!</gold>\n<gray>Silakan masuk ulang untuk verifikasi akun Mojang.</gray>"
+kick-disconnect: "<aqua><bold>ᴢᴇɴʟᴏɢɪɴ</bold></aqua>\n\n<gray>Kamu keluar dari layar autentikasi.</gray>"
+kick-premium-enabled: "<aqua><bold>ᴢᴇɴʟᴏɢɪɴ</bold></aqua>\n\n<gold>Mode Premium berhasil diaktifkan!</gold>\n<gray>Silakan masuk ulang untuk verifikasi akun Mojang.</gray>"
 
 # Pesan validasi / error pada Dialog UI.
 errors:

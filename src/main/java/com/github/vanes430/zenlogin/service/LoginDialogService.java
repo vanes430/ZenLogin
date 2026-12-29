@@ -286,7 +286,7 @@ public final class LoginDialogService extends PacketListenerAbstract {
             : "<gray>Selamat datang kembali! Masukkan password kamu untuk masuk ke server.</gray>")
             + "\n<gold>⚠</gold> <gray>Hati-hati jika sedang live streaming/share screen agar password tidak bocor.</gray>";
         CommonDialogData common = new CommonDialogData(
-            mm.deserialize("<aqua><bold>ɴᴇʀᴠᴀsᴍᴘ</bold></aqua> <dark_gray>┃</dark_gray> <green>ʟᴏɢɪɴ</green>"),
+            mm.deserialize("<aqua><bold>ᴢᴇɴʟᴏɢɪɴ</bold></aqua> <dark_gray>┃</dark_gray> <green>ʟᴏɢɪɴ</green>"),
             mm.deserialize("<green>ʟᴏɢɪɴ</green>"),
             false,
             true,
@@ -313,7 +313,7 @@ public final class LoginDialogService extends PacketListenerAbstract {
             + "\n<gold>⚠</gold> <gray>Hati-hati jika sedang live streaming/share screen agar password tidak bocor.</gray>";
         String bodyText = errorLine != null ? baseText + "\n" + errorLine : baseText;
         CommonDialogData common = new CommonDialogData(
-            mm.deserialize("<aqua><bold>ɴᴇʀᴠᴀsᴍᴘ</bold></aqua> <dark_gray>┃</dark_gray> <yellow>ʀᴇɢɪsᴛᴇʀ</yellow>"),
+            mm.deserialize("<aqua><bold>ᴢᴇɴʟᴏɢɪɴ</bold></aqua> <dark_gray>┃</dark_gray> <yellow>ʀᴇɢɪsᴛᴇʀ</yellow>"),
             mm.deserialize("<yellow>ʀᴇɢɪsᴛᴇʀ</yellow>"),
             false,
             true,
@@ -338,7 +338,7 @@ public final class LoginDialogService extends PacketListenerAbstract {
 
     private Dialog buildPremiumConfirmDialog(String username) {
         CommonDialogData common = new CommonDialogData(
-            mm.deserialize("<aqua><bold>ɴᴇʀᴠᴀsᴍᴘ</bold></aqua> <dark_gray>┃</dark_gray> <gold>ᴋᴏɴꜰɪʀᴍᴀsɪ ᴘʀᴇᴍɪᴜᴍ</gold>"),
+            mm.deserialize("<aqua><bold>ᴢᴇɴʟᴏɢɪɴ</bold></aqua> <dark_gray>┃</dark_gray> <gold>ᴋᴏɴꜰɪʀᴍᴀsɪ ᴘʀᴇᴍɪᴜᴍ</gold>"),
             mm.deserialize("<gold>ᴘʀᴇᴍɪᴜᴍ</gold>"),
             false,
             true,

@@ -35,7 +35,7 @@ public final class ZenConfig {
     public int maxAccountsPerIp = 2;
     public volatile Set<String> badPasswords = Set.of();
 
-    public String prefix = "<aqua><bold>ɴᴇʀᴠᴀsᴍᴘ</bold></aqua> <dark_gray>┃</dark_gray> <gold>ʟᴏɢɪɴ</gold> <dark_gray>»</dark_gray> ";
+    public String prefix = "<aqua><bold>ᴢᴇɴʟᴏɢɪɴ</bold></aqua> <dark_gray>┃</dark_gray> <gold>ʟᴏɢɪɴ</gold> <dark_gray>»</dark_gray> ";
     public String promptLogin = "<gray>Silahkan</gray> <green>/login <password></green> <gray>atau</gray> <yellow>/register <password> <ulangi></yellow>";
     public String autoLoginPremium = "<green>Auto-login premium berhasil! Selamat datang kembali.</green>";
     public String autoLoginSession = "<green>Auto-login sesi IP berhasil! Selamat datang kembali.</green>";
@@ -43,8 +43,8 @@ public final class ZenConfig {
     public String kickWrongPassword = "<red>Terlalu banyak percobaan password salah!</red>";
     public String kickBanned = "<red>IP kamu diblokir sementara selama <white>{time}</white> karena terlalu banyak salah password.</red>";
     public String kickMaxIp = "<red>Batas maksimal <white>{max}</white> akun aktif per IP telah tercapai!</red>";
-    public String kickDisconnect = "<aqua><bold>ɴᴇʀᴠᴀsᴍᴘ</bold></aqua>\n\n<gray>Kamu keluar dari layar autentikasi.</gray>";
-    public String kickPremiumEnabled = "<aqua><bold>ɴᴇʀᴠᴀsᴍᴘ</bold></aqua>\n\n<gold>Mode Premium berhasil diaktifkan!</gold>\n<gray>Silakan masuk ulang untuk verifikasi akun Mojang.</gray>";
+    public String kickDisconnect = "<aqua><bold>ᴢᴇɴʟᴏɢɪɴ</bold></aqua>\n\n<gray>Kamu keluar dari layar autentikasi.</gray>";
+    public String kickPremiumEnabled = "<aqua><bold>ᴢᴇɴʟᴏɢɪɴ</bold></aqua>\n\n<gold>Mode Premium berhasil diaktifkan!</gold>\n<gray>Silakan masuk ulang untuk verifikasi akun Mojang.</gray>";
     public String errPasswordEmpty = "<red>Password tidak boleh kosong!</red>";
     public String errConfirmEmpty = "<red>Konfirmasi password tidak boleh kosong!</red>";
     public String errPasswordShort = "<red>Password minimal {min} karakter!</red>";
