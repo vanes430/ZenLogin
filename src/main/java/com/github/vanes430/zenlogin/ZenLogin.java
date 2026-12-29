@@ -152,5 +152,10 @@ public final class ZenLogin implements ZenLoginAPI {
             .artifactId("bcprov-jdk18on")
             .version("1.87")
             .build());
+        libManager.loadLibrary(Library.builder()
+            .groupId("commons-logging")
+            .artifactId("commons-logging")
+            .version("1.3.5")
+            .build());
     }
 }

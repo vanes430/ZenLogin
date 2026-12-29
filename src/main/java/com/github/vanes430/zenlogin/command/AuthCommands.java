@@ -246,7 +246,45 @@ public final class AuthCommands {
                 }
                 return;
             }
-            invocation.source().sendMessage(mm.deserialize(config.prefix + "<yellow>Penggunaan:</yellow> <white>/zenlogin <reload|unregister <nama>></white>"));
+            if (args.length == 2 && args[0].equalsIgnoreCase("info")) {
+                String target = args[1];
+                Optional<AuthDatabase.AccountInfo> infoOpt = database.getAccountInfo(target);
+                if (infoOpt.isEmpty()) {
+                    invocation.source().sendMessage(mm.deserialize(config.prefix + "<red>Akun <white>" + target + "</white> tidak ditemukan.</red>"));
+                    return;
+                }
+                AuthDatabase.AccountInfo info = infoOpt.get();
+                boolean onlineAuth = listener.isAuthenticated(AuthListener.offlineUuid(info.username()));
+                invocation.source().sendMessage(mm.deserialize(
+                    config.prefix + "<aqua>Info Akun <white>" + info.username() + "</white></aqua>\n"
+                        + "<gray>UUID:</gray> <white>" + info.uuid() + "</white>\n"
+                        + "<gray>Premium:</gray> " + (info.premium() ? "<gold>Ya</gold>" : "<gray>Tidak</gray>") + "\n"
+                        + "<gray>Authenticated:</gray> " + (onlineAuth ? "<green>Ya</green>" : "<red>Tidak</red>") + "\n"
+                        + "<gray>Last IP:</gray> <white>" + (info.lastIp() != null ? info.lastIp() : "-") + "</white>\n"
+                        + "<gray>Created:</gray> <white>" + java.time.Instant.ofEpochSecond(info.createdAt()) + "</white>\n"
+                        + "<gray>Last Login:</gray> <white>" + java.time.Instant.ofEpochSecond(info.lastLogin()) + "</white>"
+                ));
+                return;
+            }
+            if (args.length == 3 && args[0].equalsIgnoreCase("setpass")) {
+                String target = args[1];
+                String newPass = args[2];
+                UUID targetUuid = AuthListener.offlineUuid(target);
+                if (database.updatePassword(targetUuid, PasswordHasher.hash(newPass))) {
+                    invocation.source().sendMessage(mm.deserialize(config.prefix + "<green>Password <white>" + target + "</white> berhasil diubah.</green>"));
+                } else {
+                    invocation.source().sendMessage(mm.deserialize(config.prefix + "<red>Akun <white>" + target + "</white> tidak ditemukan.</red>"));
+                }
+                return;
+            }
+            if (args.length == 2 && args[0].equalsIgnoreCase("forcelogin")) {
+                String target = args[1];
+                UUID targetUuid = AuthListener.offlineUuid(target);
+                listener.setAuthenticated(targetUuid);
+                invocation.source().sendMessage(mm.deserialize(config.prefix + "<green>Force login berhasil untuk <white>" + target + "</white>.</green>"));
+                return;
+            }
+            invocation.source().sendMessage(mm.deserialize(config.prefix + "<yellow>Penggunaan:</yellow> <white>/zenlogin <reload|info <nama>|setpass <nama> <pass>|forcelogin <nama>|unregister <nama>></white>"));
         };
     }
 }

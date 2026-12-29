@@ -162,6 +162,30 @@ public final class AuthDatabase {
         }
     }
 
+    public record AccountInfo(String uuid, String username, boolean premium, String lastIp, long createdAt, long lastLogin) {}
+
+    public synchronized Optional<AccountInfo> getAccountInfo(String username) {
+        String sql = "SELECT uuid, username, is_premium, last_ip, created_at, last_login FROM accounts WHERE LOWER(username) = LOWER(?)";
+        try (PreparedStatement ps = connection.prepareStatement(sql)) {
+            ps.setString(1, username);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return Optional.of(new AccountInfo(
+                        rs.getString("uuid"),
+                        rs.getString("username"),
+                        rs.getInt("is_premium") == 1,
+                        rs.getString("last_ip"),
+                        rs.getLong("created_at"),
+                        rs.getLong("last_login")
+                    ));
+                }
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return Optional.empty();
+    }
+
     public synchronized boolean deleteByUsername(String username) {
         String sql = "DELETE FROM accounts WHERE LOWER(username) = LOWER(?)";
         try (PreparedStatement ps = connection.prepareStatement(sql)) {

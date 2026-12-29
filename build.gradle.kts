@@ -30,9 +30,17 @@ dependencies {
     compileOnly(libs.bouncycastle)
     compileOnly(libs.packetevents.velocity)
     implementation(libs.libby.velocity)
+    testImplementation("org.junit.jupiter:junit-jupiter:5.12.2")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+    testImplementation(libs.spring.security.crypto)
+    testImplementation(libs.bouncycastle)
+    testImplementation("commons-logging:commons-logging:1.3.5")
 }
 
 tasks {
+    test {
+        useJUnitPlatform()
+    }
     compileJava {
         options.encoding = "UTF-8"
     }
