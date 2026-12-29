@@ -2,7 +2,6 @@ package com.github.vanes430.zenlogin.config;
 
 import com.github.vanes430.zenlogin.security.PasswordHasher;
 import dev.dejvokep.boostedyaml.YamlDocument;
-import dev.dejvokep.boostedyaml.dvs.versioning.BasicVersioning;
 import dev.dejvokep.boostedyaml.settings.dumper.DumperSettings;
 import dev.dejvokep.boostedyaml.settings.general.GeneralSettings;
 import dev.dejvokep.boostedyaml.settings.loader.LoaderSettings;
@@ -110,7 +109,6 @@ public final class ZenConfig {
                 LoaderSettings.builder().setAutoUpdate(true).build(),
                 DumperSettings.DEFAULT,
                 UpdaterSettings.builder()
-                    .setVersioning(new BasicVersioning("config-version"))
                     .setOptionSorting(UpdaterSettings.OptionSorting.SORT_BY_DEFAULTS)
                     .build()
             );
