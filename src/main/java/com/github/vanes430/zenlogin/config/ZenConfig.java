@@ -120,18 +120,21 @@ public final class ZenConfig {
         }
     }
 
+    private static final String BAD_PASSWORDS_URL =
+        "https://raw.githubusercontent.com/vanes430/ZenLogin/main/src/main/resources/bad-passwords.txt";
+
     private void loadBadPasswords() throws IOException {
         if (Files.notExists(badPasswordsPath)) {
-            try (InputStream defaults = ZenConfig.class.getResourceAsStream("/bad-passwords.txt")) {
-                if (defaults != null) {
-                    Files.copy(defaults, badPasswordsPath);
-                }
+            try (InputStream in = java.net.URI.create(BAD_PASSWORDS_URL).toURL().openStream()) {
+                Files.copy(in, badPasswordsPath);
+            } catch (Exception e) {
+                throw new IOException("Failed to download bad-passwords.txt from " + BAD_PASSWORDS_URL, e);
             }
         }
         if (Files.exists(badPasswordsPath)) {
             badPasswords = Files.readAllLines(badPasswordsPath).stream()
                 .map(String::trim)
-                .filter(s -> !s.isEmpty() && !s.startsWith("#"))
+                .filter(s -> s.length() >= minPasswordLength && !s.startsWith("#"))
                 .map(s -> s.toLowerCase(Locale.ROOT))
                 .collect(Collectors.toUnmodifiableSet());
         }
