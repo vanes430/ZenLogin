@@ -1,5 +1,9 @@
-package com.github.vanes430.zenlogin;
+package com.github.vanes430.zenlogin.service;
 
+import com.github.vanes430.zenlogin.config.ZenConfig;
+import com.github.vanes430.zenlogin.database.AuthDatabase;
+import com.github.vanes430.zenlogin.security.PasswordHasher;
+import com.github.vanes430.zenlogin.listener.AuthListener;
 import com.github.retrooper.packetevents.PacketEvents;
 import com.github.retrooper.packetevents.event.PacketListenerAbstract;
 import com.github.retrooper.packetevents.event.PacketListenerPriority;

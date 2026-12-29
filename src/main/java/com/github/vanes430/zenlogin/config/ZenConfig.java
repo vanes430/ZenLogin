@@ -1,5 +1,6 @@
-package com.github.vanes430.zenlogin;
+package com.github.vanes430.zenlogin.config;
 
+import com.github.vanes430.zenlogin.security.PasswordHasher;
 import dev.dejvokep.boostedyaml.YamlDocument;
 import dev.dejvokep.boostedyaml.dvs.versioning.BasicVersioning;
 import dev.dejvokep.boostedyaml.settings.dumper.DumperSettings;
@@ -21,8 +22,10 @@ public final class ZenConfig {
     private final Path badPasswordsPath;
 
     public String authServer = "auth";
+    public String lobbyServer = "survival";
     public boolean dialogEnabled = true;
     public int minPasswordLength = 6;
+    public String hashAlgorithm = "SHA-512";
     public int loginTimeoutSeconds = 60;
     public int maxLoginAttempts = 3;
     public int banLevel2Seconds = 60;
@@ -65,8 +68,11 @@ public final class ZenConfig {
 
         YamlDocument cfg = loadDoc(configPath, "/config.yml");
         authServer = cfg.getString("auth-server", authServer);
+        lobbyServer = cfg.getString("lobby-server", lobbyServer);
         dialogEnabled = cfg.getBoolean("dialog-enabled", dialogEnabled);
         minPasswordLength = cfg.getInt("min-password-length", minPasswordLength);
+        hashAlgorithm = cfg.getString("hash-algorithm", hashAlgorithm);
+        PasswordHasher.setAlgorithm(hashAlgorithm);
         loginTimeoutSeconds = cfg.getInt("login-timeout-seconds", loginTimeoutSeconds);
         maxLoginAttempts = cfg.getInt("max-login-attempts", maxLoginAttempts);
         banLevel2Seconds = cfg.getInt("ban-level-2-seconds", banLevel2Seconds);

@@ -7,11 +7,17 @@ config-version: 1
 # Nama server limbo/auth di velocity.toml (untuk client < 1.21.6).
 auth-server: "auth"
 
+# Nama server tujuan/lobby setelah pemain selesai login atau register.
+lobby-server: "survival"
+
 # Aktifkan native Dialog UI saat fase CONFIGURATION (client 1.21.6+).
 dialog-enabled: true
 
 # Panjang minimal password saat register.
 min-password-length: 6
+
+# Algoritma hashing password: SHA-512, SHA-256, BCRYPT, atau ARGON2 (Spring Security Crypto).
+hash-algorithm: "SHA-512"
 
 # Batas waktu login / register (detik).
 login-timeout-seconds: 60

@@ -1,5 +1,8 @@
-package com.github.vanes430.zenlogin;
+package com.github.vanes430.zenlogin.listener;
 
+import com.github.vanes430.zenlogin.config.ZenConfig;
+import com.github.vanes430.zenlogin.database.AuthDatabase;
+import com.github.vanes430.zenlogin.service.LoginDialogService;
 import com.velocitypowered.api.event.Subscribe;
 import com.velocitypowered.api.event.command.CommandExecuteEvent;
 import com.velocitypowered.api.event.connection.DisconnectEvent;
@@ -140,7 +143,7 @@ public final class AuthListener {
             queueStatusTitle(uuid, "<green>ᴄʀᴀᴄᴋᴇᴅ sᴇssɪᴏɴ</green>", "<gray>Login berhasil! Selamat bermain</gray>");
             player.getCurrentServer().ifPresent(cur -> {
                 if (cur.getServerInfo().getName().equalsIgnoreCase(config.authServer)) {
-                    server.getServer("survival").ifPresent(target ->
+                    server.getServer(config.lobbyServer).ifPresent(target ->
                         player.createConnectionRequest(target).fireAndForget()
                     );
                 }

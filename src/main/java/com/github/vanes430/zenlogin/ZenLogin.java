@@ -1,7 +1,11 @@
 package com.github.vanes430.zenlogin;
 
-import com.github.vanes430.zenlogin.limbo.FakeLimboManager;
-import com.github.vanes430.zenlogin.limbo.VelocityLimboInjector;
+import com.github.vanes430.zenlogin.config.ZenConfig;
+import com.github.vanes430.zenlogin.database.AuthDatabase;
+import com.github.vanes430.zenlogin.security.PasswordHasher;
+import com.github.vanes430.zenlogin.service.LoginDialogService;
+import com.github.vanes430.zenlogin.listener.AuthListener;
+import com.github.vanes430.zenlogin.command.AuthCommands;
 import com.google.inject.Inject;
 import com.velocitypowered.api.event.Subscribe;
 import com.velocitypowered.api.event.proxy.ProxyInitializeEvent;
@@ -56,9 +60,22 @@ public final class ZenLogin {
             return;
         }
 
-        VelocityLimboInjector.inject(server, logger);
+        String configuredAlgo = config.hashAlgorithm.trim().toUpperCase(java.util.Locale.ROOT);
+        String dbAlgo = database.getMeta("hash_algorithm").orElse(null);
+        if (dbAlgo == null || dbAlgo.isBlank()) {
+            database.setMeta("hash_algorithm", configuredAlgo);
+            PasswordHasher.setAlgorithm(configuredAlgo);
+            logger.info("Locked database hash_algorithm to {}", configuredAlgo);
+        } else {
+            String normalizedDb = dbAlgo.trim().toUpperCase(java.util.Locale.ROOT);
+            if (!normalizedDb.equals(configuredAlgo)) {
+                logger.warn("Config hash-algorithm '{}' ditolak! Database terkunci ke '{}'. Tetap memakai '{}'.",
+                    configuredAlgo, normalizedDb, normalizedDb);
+            }
+            config.hashAlgorithm = normalizedDb;
+            PasswordHasher.setAlgorithm(normalizedDb);
+        }
 
-        FakeLimboManager limboManager = new FakeLimboManager(logger);
         AuthListener authListener = new AuthListener(this, server, database, config);
         server.getEventManager().register(this, authListener);
 
@@ -95,6 +112,16 @@ public final class ZenLogin {
             .groupId("dev{}dejvokep")
             .artifactId("boosted-yaml")
             .version("1.3.8")
+            .build());
+        libManager.loadLibrary(Library.builder()
+            .groupId("org{}springframework{}security")
+            .artifactId("spring-security-crypto")
+            .version("7.2.1")
+            .build());
+        libManager.loadLibrary(Library.builder()
+            .groupId("org{}bouncycastle")
+            .artifactId("bcprov-jdk18on")
+            .version("1.87")
             .build());
     }
 }

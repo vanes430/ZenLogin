@@ -1,5 +1,9 @@
-package com.github.vanes430.zenlogin;
+package com.github.vanes430.zenlogin.command;
 
+import com.github.vanes430.zenlogin.config.ZenConfig;
+import com.github.vanes430.zenlogin.database.AuthDatabase;
+import com.github.vanes430.zenlogin.security.PasswordHasher;
+import com.github.vanes430.zenlogin.listener.AuthListener;
 import com.velocitypowered.api.command.CommandManager;
 import com.velocitypowered.api.command.SimpleCommand;
 import com.velocitypowered.api.proxy.Player;

@@ -1,4 +1,4 @@
-package com.github.vanes430.zenlogin;
+package com.github.vanes430.zenlogin.database;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -39,6 +39,39 @@ public final class AuthDatabase {
                 )
                 """
             );
+            st.executeUpdate(
+                """
+                CREATE TABLE IF NOT EXISTS meta (
+                    key TEXT PRIMARY KEY,
+                    value TEXT NOT NULL
+                )
+                """
+            );
+        }
+    }
+
+    public synchronized Optional<String> getMeta(String key) {
+        try (PreparedStatement ps = connection.prepareStatement("SELECT value FROM meta WHERE key = ?")) {
+            ps.setString(1, key);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return Optional.of(rs.getString("value"));
+                }
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return Optional.empty();
+    }
+
+    public synchronized void setMeta(String key, String value) {
+        String sql = "INSERT INTO meta (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value";
+        try (PreparedStatement ps = connection.prepareStatement(sql)) {
+            ps.setString(1, key);
+            ps.setString(2, value);
+            ps.executeUpdate();
+        } catch (SQLException e) {
+            e.printStackTrace();
         }
     }
 
