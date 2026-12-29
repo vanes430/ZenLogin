@@ -285,6 +285,18 @@ public final class AuthListener {
             }
         }
 
+        if (config.maxAccountsPerIp > 0 && !ip.isEmpty()) {
+            long onlineSameIp = server.getAllPlayers().stream()
+                .filter(p -> ip.equals(getIp(p)))
+                .count();
+            if (onlineSameIp >= config.maxAccountsPerIp) {
+                event.setResult(PreLoginEvent.PreLoginComponentResult.denied(
+                    mm.deserialize(config.kickMaxIp.replace("{max}", String.valueOf(config.maxAccountsPerIp)))
+                ));
+                return;
+            }
+        }
+
         UUID offline = offlineUuid(event.getUsername());
         if (isFloodgateConnection(event.getConnection())) {
             floodgatePlayers.add(offline);

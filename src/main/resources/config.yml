@@ -35,3 +35,6 @@ ban-level-3-seconds: 3600
 
 # Masa aktif auto-login sesi IP setelah disconnect (detik).
 ip-session-seconds: 180
+
+# Maksimal akun aktif online bersamaan dari 1 alamat IP (0 = tanpa batas).
+max-accounts-per-ip: 2

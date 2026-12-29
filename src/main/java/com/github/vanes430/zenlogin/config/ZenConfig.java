@@ -32,6 +32,7 @@ public final class ZenConfig {
     public int banLevel2Seconds = 60;
     public int banLevel3Seconds = 3600;
     public int ipSessionSeconds = 180;
+    public int maxAccountsPerIp = 2;
     public volatile Set<String> badPasswords = Set.of(
         "123456", "1234567", "12345678", "123456789", "1234567890",
         "654321", "111111", "000000", "222222", "123123", "112233",
@@ -48,6 +49,7 @@ public final class ZenConfig {
     public String kickTimeout = "<red>Waktu login habis! Silahkan masuk kembali.</red>";
     public String kickWrongPassword = "<red>Terlalu banyak percobaan password salah!</red>";
     public String kickBanned = "<red>IP kamu diblokir sementara selama <white>{time}</white> karena terlalu banyak salah password.</red>";
+    public String kickMaxIp = "<red>Batas maksimal <white>{max}</white> akun aktif per IP telah tercapai!</red>";
     public String kickDisconnect = "<aqua><bold>ɴᴇʀᴠᴀsᴍᴘ</bold></aqua>\n\n<gray>Kamu keluar dari layar autentikasi.</gray>";
     public String kickPremiumEnabled = "<aqua><bold>ɴᴇʀᴠᴀsᴍᴘ</bold></aqua>\n\n<gold>Mode Premium berhasil diaktifkan!</gold>\n<gray>Silakan masuk ulang untuk verifikasi akun Mojang.</gray>";
     public String errPasswordEmpty = "<red>Password tidak boleh kosong!</red>";
@@ -80,6 +82,7 @@ public final class ZenConfig {
         banLevel2Seconds = cfg.getInt("ban-level-2-seconds", banLevel2Seconds);
         banLevel3Seconds = cfg.getInt("ban-level-3-seconds", banLevel3Seconds);
         ipSessionSeconds = cfg.getInt("ip-session-seconds", ipSessionSeconds);
+        maxAccountsPerIp = cfg.getInt("max-accounts-per-ip", maxAccountsPerIp);
         loadBadPasswords();
 
         YamlDocument msg = loadDoc(messagesPath, "/messages.yml");
@@ -90,6 +93,7 @@ public final class ZenConfig {
         kickTimeout = msg.getString("kick-timeout", kickTimeout);
         kickWrongPassword = msg.getString("kick-wrong-password", kickWrongPassword);
         kickBanned = msg.getString("kick-banned", kickBanned);
+        kickMaxIp = msg.getString("kick-max-ip", kickMaxIp);
         kickDisconnect = msg.getString("kick-disconnect", kickDisconnect);
         kickPremiumEnabled = msg.getString("kick-premium-enabled", kickPremiumEnabled);
         errPasswordEmpty = msg.getString("errors.password-empty", errPasswordEmpty);

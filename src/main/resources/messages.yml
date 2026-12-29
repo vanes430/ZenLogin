@@ -20,6 +20,8 @@ kick-timeout: "<red>Waktu login habis! Silahkan masuk kembali.</red>"
 kick-wrong-password: "<red>Terlalu banyak percobaan password salah!</red>"
 # Placeholder: {time}
 kick-banned: "<red>IP kamu diblokir sementara selama <white>{time}</white> karena terlalu banyak salah password.</red>"
+# Placeholder: {max}
+kick-max-ip: "<red>Batas maksimal <white>{max}</white> akun aktif per IP telah tercapai!</red>"
 kick-disconnect: "<aqua><bold>ɴᴇʀᴠᴀsᴍᴘ</bold></aqua>\n\n<gray>Kamu keluar dari layar autentikasi.</gray>"
 kick-premium-enabled: "<aqua><bold>ɴᴇʀᴠᴀsᴍᴘ</bold></aqua>\n\n<gold>Mode Premium berhasil diaktifkan!</gold>\n<gray>Silakan masuk ulang untuk verifikasi akun Mojang.</gray>"
 
