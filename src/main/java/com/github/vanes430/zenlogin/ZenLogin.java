@@ -5,6 +5,7 @@ import com.github.vanes430.zenlogin.database.AuthDatabase;
 import com.github.vanes430.zenlogin.security.PasswordHasher;
 import com.github.vanes430.zenlogin.service.LoginDialogService;
 import com.github.vanes430.zenlogin.listener.AuthListener;
+import com.github.vanes430.zenlogin.api.ZenLoginAPI;
 import com.github.vanes430.zenlogin.command.AuthCommands;
 import com.google.inject.Inject;
 import com.velocitypowered.api.event.Subscribe;
@@ -25,13 +26,20 @@ import org.slf4j.Logger;
     description = "Custom Velocity login plugin",
     authors = {"vanes430"}
 )
-public final class ZenLogin {
+public final class ZenLogin implements ZenLoginAPI {
+
+    private static volatile ZenLoginAPI apiInstance;
 
     private final ProxyServer server;
     private final Logger logger;
     private final Path dataDirectory;
     private AuthDatabase database;
     private ZenConfig config;
+    private AuthListener authListener;
+
+    public static ZenLoginAPI getAPI() {
+        return apiInstance;
+    }
 
     @Inject
     public ZenLogin(ProxyServer server, Logger logger, @DataDirectory Path dataDirectory) {
@@ -76,7 +84,8 @@ public final class ZenLogin {
             PasswordHasher.setAlgorithm(normalizedDb);
         }
 
-        AuthListener authListener = new AuthListener(this, server, database, config);
+        this.authListener = new AuthListener(this, server, database, config);
+        apiInstance = this;
         server.getEventManager().register(this, authListener);
 
         AuthCommands commands = new AuthCommands(database, authListener, config);
@@ -97,6 +106,26 @@ public final class ZenLogin {
         if (database != null) {
             database.close();
         }
+    }
+
+    @Override
+    public boolean isAuthenticated(java.util.UUID offlineUuid) {
+        return authListener != null && authListener.isAuthenticated(offlineUuid);
+    }
+
+    @Override
+    public boolean isRegistered(java.util.UUID offlineUuid) {
+        return database != null && database.isRegistered(offlineUuid);
+    }
+
+    @Override
+    public boolean isPremium(java.util.UUID offlineUuid) {
+        return database != null && database.isPremium(offlineUuid);
+    }
+
+    @Override
+    public String getHashAlgorithm() {
+        return config != null ? config.hashAlgorithm : "SHA-512";
     }
 
     private void loadLibraries() {

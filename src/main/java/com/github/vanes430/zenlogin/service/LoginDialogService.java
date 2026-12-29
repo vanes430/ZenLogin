@@ -107,8 +107,10 @@ public final class LoginDialogService extends PacketListenerAbstract {
         heldUsers.put(offlineUuid, user);
         pendingFutures.put(offlineUuid, future);
         boolean registered = database.isRegistered(offlineUuid);
-        logger.info("[DialogDebug] Hold PlayerConfigurationEvent for {} (protocol={}, state={}, registered={})",
-            name, event.player().getProtocolVersion().getProtocol(), user.getEncoderState(), registered);
+        if (config.debug) {
+            logger.info("[DialogDebug] Hold PlayerConfigurationEvent for {} (protocol={}, state={}, registered={})",
+                name, event.player().getProtocolVersion().getProtocol(), user.getEncoderState(), registered);
+        }
         Dialog dialog = registered ? buildLoginDialog(null) : buildRegisterDialog(null);
         sendDialog(user, dialog);
         return EventTask.resumeWhenComplete(future);
@@ -146,9 +148,7 @@ public final class LoginDialogService extends PacketListenerAbstract {
 
         User user = event.getUser();
         if (ID_DISCONNECT.equals(id)) {
-            user.sendPacket(new WrapperConfigServerDisconnect(
-                mm.deserialize("<aqua><bold>ɴᴇʀᴠᴀsᴍᴘ</bold></aqua>\n\n<gray>Kamu keluar dari layar autentikasi.</gray>")
-            ));
+            user.sendPacket(new WrapperConfigServerDisconnect(mm.deserialize(config.kickDisconnect)));
             user.closeConnection();
             return;
         }
@@ -164,7 +164,9 @@ public final class LoginDialogService extends PacketListenerAbstract {
         NBT rawPayload = packet.getPayload();
         NBTCompound data = rawPayload instanceof NBTCompound c ? c : new NBTCompound();
         String password = data.getStringTagValueOrDefault("password", "");
-        logger.info("Dialog action {} from {} (state={}, payload={})", id, username, user.getEncoderState(), rawPayload);
+        if (config.debug) {
+            logger.info("Dialog action {} from {} (state={}, payload={})", id, username, user.getEncoderState(), rawPayload);
+        }
 
         if (ID_PREMIUM_BACK.equals(id)) {
             sendDialog(user, buildRegisterDialog(null));
@@ -176,15 +178,13 @@ public final class LoginDialogService extends PacketListenerAbstract {
             boolean confirmed = (confirmTag instanceof NBTByte b && b.getAsByte() != 0)
                 || "true".equalsIgnoreCase(data.getStringTagValueOrDefault("confirm_premium", "false"));
             if (!confirmed) {
-                sendDialog(user, buildRegisterDialog("<red>Centang konfirmasi terlebih dahulu jika ingin mengaktifkan mode premium.</red>"));
+                sendDialog(user, buildRegisterDialog(config.errPremiumConfirm));
                 return;
             }
             String randomPass = UUID.randomUUID().toString();
             if (database.register(uuid, username, PasswordHasher.hash(randomPass), ip) && database.setPremium(uuid, true)) {
                 listener.clearSession(uuid);
-                user.sendPacket(new WrapperConfigServerDisconnect(
-                    mm.deserialize("<aqua><bold>ɴᴇʀᴠᴀsᴍᴘ</bold></aqua>\n\n<gold>Mode Premium berhasil diaktifkan!</gold>\n<gray>Silakan masuk ulang untuk verifikasi akun Mojang.</gray>")
-                ));
+                user.sendPacket(new WrapperConfigServerDisconnect(mm.deserialize(config.kickPremiumEnabled)));
                 user.closeConnection();
             } else {
                 sendDialog(user, buildRegisterDialog("<red>Gagal mengaktifkan mode premium.</red>"));
@@ -194,7 +194,7 @@ public final class LoginDialogService extends PacketListenerAbstract {
 
         if (ID_LOGIN.equals(id)) {
             if (password.isBlank()) {
-                sendDialog(user, buildLoginDialog("<red>Password tidak boleh kosong!</red>"));
+                sendDialog(user, buildLoginDialog(config.errPasswordEmpty));
                 return;
             }
             Optional<String> stored = database.getPasswordHash(uuid);
@@ -210,7 +210,7 @@ public final class LoginDialogService extends PacketListenerAbstract {
                     return;
                 }
                 int rem = listener.getRemainingAttempts(ip);
-                sendDialog(user, buildLoginDialog("<red>Password salah! Sisa <white>" + rem + "</white> percobaan.</red>"));
+                sendDialog(user, buildLoginDialog(config.errPasswordWrong.replace("{remaining}", String.valueOf(rem))));
                 return;
             }
             listener.resetAttempts(ip);
@@ -227,12 +227,12 @@ public final class LoginDialogService extends PacketListenerAbstract {
             }
             String confirm = data.getStringTagValueOrDefault("confirm", "");
             if (password.isBlank()) {
-                sendDialog(user, buildRegisterDialog("<red>Password tidak boleh kosong!</red>"));
+                sendDialog(user, buildRegisterDialog(config.errPasswordEmpty));
                 return;
             }
             int minLen = Math.max(6, config.minPasswordLength);
             if (password.length() < minLen) {
-                sendDialog(user, buildRegisterDialog("<red>Password minimal " + minLen + " karakter!</red>"));
+                sendDialog(user, buildRegisterDialog(config.errPasswordShort.replace("{min}", String.valueOf(minLen))));
                 return;
             }
             String lowerPass = password.toLowerCase(Locale.ROOT);
@@ -240,15 +240,15 @@ public final class LoginDialogService extends PacketListenerAbstract {
                 || config.badPasswords.contains(lowerPass)
                 || lowerPass.equals(username.toLowerCase(Locale.ROOT));
             if (isBad) {
-                sendDialog(user, buildRegisterDialog("<red>Password terlalu mudah ditebak! Gunakan kombinasi yang lebih kuat.</red>"));
+                sendDialog(user, buildRegisterDialog(config.errPasswordWeak));
                 return;
             }
             if (confirm.isBlank()) {
-                sendDialog(user, buildRegisterDialog("<red>Konfirmasi password tidak boleh kosong!</red>"));
+                sendDialog(user, buildRegisterDialog(config.errConfirmEmpty));
                 return;
             }
             if (!password.equals(confirm)) {
-                sendDialog(user, buildRegisterDialog("<red>Konfirmasi password tidak sama!</red>"));
+                sendDialog(user, buildRegisterDialog(config.errPasswordMismatch));
                 return;
             }
             String hash = PasswordHasher.hash(password);
@@ -264,23 +264,29 @@ public final class LoginDialogService extends PacketListenerAbstract {
 
     private void sendDialog(User user, Dialog dialog) {
         if (user == null) {
-            logger.warn("[DialogDebug] Skip sendDialog: user is null");
+            if (config.debug) {
+                logger.warn("[DialogDebug] Skip sendDialog: user is null");
+            }
             return;
         }
-        logger.info("[DialogDebug] Sending dialog {} to {} (state={})", dialog.getClass().getSimpleName(), user.getName(), user.getEncoderState());
+        if (config.debug) {
+            logger.info("[DialogDebug] Sending dialog {} to {} (state={})", dialog.getClass().getSimpleName(), user.getName(), user.getEncoderState());
+        }
         user.sendPacket(new WrapperConfigServerShowDialog(dialog));
     }
 
     public void release(UUID uuid) {
         User user = heldUsers.remove(uuid);
         if (user != null) {
-            logger.info("[DialogDebug] Releasing {} (sending ClearDialog + resuming PlayerConfigurationEvent)", user.getName());
+            if (config.debug) {
+                logger.info("[DialogDebug] Releasing {} (sending ClearDialog + resuming PlayerConfigurationEvent)", user.getName());
+            }
             user.sendPacket(new WrapperConfigServerClearDialog());
         }
         CompletableFuture<Void> future = pendingFutures.remove(uuid);
         if (future != null) {
             future.complete(null);
-        } else {
+        } else if (config.debug) {
             logger.warn("[DialogDebug] Skip release for {}: no pending future", uuid);
         }
     }

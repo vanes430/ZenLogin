@@ -13,6 +13,9 @@ lobby-server: "survival"
 # Aktifkan native Dialog UI saat fase CONFIGURATION (client 1.21.6+).
 dialog-enabled: true
 
+# Aktifkan log debug [DialogDebug] di console Velocity.
+debug: false
+
 # Panjang minimal password saat register.
 min-password-length: 6
 

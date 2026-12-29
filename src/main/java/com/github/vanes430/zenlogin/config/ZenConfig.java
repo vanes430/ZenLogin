@@ -24,6 +24,7 @@ public final class ZenConfig {
     public String authServer = "auth";
     public String lobbyServer = "survival";
     public boolean dialogEnabled = true;
+    public boolean debug = false;
     public int minPasswordLength = 6;
     public String hashAlgorithm = "SHA-512";
     public int loginTimeoutSeconds = 60;
@@ -70,6 +71,7 @@ public final class ZenConfig {
         authServer = cfg.getString("auth-server", authServer);
         lobbyServer = cfg.getString("lobby-server", lobbyServer);
         dialogEnabled = cfg.getBoolean("dialog-enabled", dialogEnabled);
+        debug = cfg.getBoolean("debug", debug);
         minPasswordLength = cfg.getInt("min-password-length", minPasswordLength);
         hashAlgorithm = cfg.getString("hash-algorithm", hashAlgorithm);
         PasswordHasher.setAlgorithm(hashAlgorithm);
