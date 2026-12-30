@@ -313,6 +313,10 @@ public final class AuthListener {
     @Subscribe
     public void onGameProfileRequest(GameProfileRequestEvent event) {
         GameProfile profile = event.getGameProfile();
+        if (profile.getId() != null && profile.getId().getMostSignificantBits() == 0L) {
+            floodgatePlayers.add(offlineUuid(event.getUsername()));
+            return;
+        }
         UUID forcedUuid = offlineUuid(event.getUsername());
         event.setGameProfile(profile.withId(forcedUuid));
     }
