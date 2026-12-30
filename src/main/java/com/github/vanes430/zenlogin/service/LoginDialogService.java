@@ -83,6 +83,9 @@ public final class LoginDialogService extends PacketListenerAbstract {
             return null;
         }
         String name = event.player().getUsername();
+        if (name.startsWith(".")) {
+            return null;
+        }
         UUID offlineUuid = AuthListener.offlineUuid(name);
         if (listener.isAuthenticated(offlineUuid)) {
             heldUsers.remove(offlineUuid);
